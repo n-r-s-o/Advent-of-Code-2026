@@ -14,7 +14,7 @@ To maintain high efficiency, I avoid looping through the initial input
 file more than once, and I count the frequency as I go. By using a 
 dictionary for the IDs and their counts, I ensure that the data remains 
 accessible and easily modifiable should I wish to continue counting.
-For part 2, I simply remove the "reverse=True" argument from the lambda.
+For part 2, I simply remove the "reverse=True" argument from "sorted()".
 """
 
 FILE_PATH = "Day 1/input.txt"
@@ -28,21 +28,18 @@ def count_frequency(input: list) -> dict:
 
     for id in input:
         id = id.strip()
-        key = id_dict.get(id)
+        count = id_dict.get(id)
 
-        # If an ID doesn't already exist in the dictionary of IDs, add 
-        # it and set its frequency to 1.
-        if not key:
+        # If an ID count doesn't already exist in the dictionary of IDs, 
+        # add it and set it to 1.
+        if not count:
             id_dict[id] = 1
 
-        # If the ID already exists in the dictionary of IDs, simply 
-        # increase its frequency value by 1.
+        # If an ID count already exists in the dictionary of IDs, simply 
+        # increase it by 1.
         else:
-            count = id_dict.get(id)
-
-            if count:
-                count += 1
-                id_dict[id] = count
+            count += 1
+            id_dict[id] = count
 
     return id_dict
 
@@ -50,7 +47,14 @@ def main():
     input = read_input(FILE_PATH)
     id_frequency_dict = count_frequency(input)
 
-    sorted_by_frequency = sorted(id_frequency_dict.items(), key=lambda x: x[1], reverse=True)    
+    # Sort the dictionary items by the value of each key value pair. The  
+    # argument "key=lambda x: x[1]" can be read as "for each item, sort them
+    # by their second property"
+    sorted_by_frequency = sorted(
+        id_frequency_dict.items(), 
+        key=lambda x: x[1],
+        reverse=True
+    )    
 
     most_common_ids: list[int] = []
 
