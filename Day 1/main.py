@@ -19,12 +19,12 @@ For part 2, I simply remove the "reverse=True" argument from "sorted()".
 
 FILE_PATH = "Day 1/input.txt"
 
-def read_input(file_path):
+def read_input(file_path: str):
     with open(file_path, "r", encoding="utf-8") as f:
         return f.readlines()
 
-def count_frequency(input: list) -> dict:
-    id_dict: dict[str, int] = {}
+def count_frequency(input: list[str]) -> dict[str, int]:
+    id_dict = {}
 
     for id in input:
         id = id.strip()
