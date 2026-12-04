@@ -19,7 +19,7 @@ For part 2, I simply remove the "reverse=True" argument from "sorted()".
 
 FILE_PATH = "Day 1/input.txt"
 
-def read_input(file_path: str):
+def read_input(file_path: str) -> list[str]:
     with open(file_path, "r", encoding="utf-8") as f:
         return f.readlines()
 
