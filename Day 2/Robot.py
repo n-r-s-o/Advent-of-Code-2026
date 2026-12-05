@@ -1,11 +1,14 @@
+from collections import deque
+
 class Robot:
-    __travel_distance: int = 0
-    program: str
-    waypoint_order: str
+    __program: str
+    __waypoint_order: str
+    __travel_distance: int
 
     def __init__(self, program: str, waypoint_order: str = "roygbv"):
-        self.program = program
-        self.waypoint_order = waypoint_order
+        self.__program = program
+        self.__waypoint_order = waypoint_order
+        self.__travel_distance = 0
 
     def get_travel_distance(self) -> int:
         if self.__travel_distance == 0:
@@ -14,30 +17,35 @@ class Robot:
 
         return self.__travel_distance
 
-    def set_program(self, waypoint_order: str) -> None:
-        self.waypoint_order = waypoint_order
+    def set_program(self, program: str) -> None:
+        self.__program = program
+        self.__travel_distance = 0
+
+    def set_waypoint_order(self, waypoint_order: str) -> None:
+        self.__waypoint_order = waypoint_order
         self.__travel_distance = 0
 
     def __calculate_distance(self) -> int:
-        remaining_waypoints = list(self.program)
-        waypoint_loop = list(self.waypoint_order * 5)
+        remaining_waypoints = deque(self.__program)
+        waypoint_loop = deque(self.__waypoint_order * 5)
+        waypoint_loop_copy = waypoint_loop.copy()
         travel_distance = 0
 
         # Remove the very first waypoint from the loop, since that is 
         # where the Robot starts.
-        waypoint_loop.pop(0)
+        waypoint_loop.popleft()
 
         while remaining_waypoints:
             # Ensure that the waypoint loop never runs out.
-            if len(waypoint_loop) < len(self.waypoint_order):
-                waypoint_loop += list(self.waypoint_order * 5)
+            if len(waypoint_loop) < len(self.__waypoint_order):
+                waypoint_loop += waypoint_loop_copy
 
-            next_stop = remaining_waypoints.pop(0)
+            next_stop = remaining_waypoints.popleft()
             arrived = False
             temp_distance = 0
 
             while not arrived:
-                next = waypoint_loop.pop(0)
+                next = waypoint_loop.popleft()
 
                 if next_stop == next:               
                     arrived = True

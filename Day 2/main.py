@@ -1,4 +1,3 @@
-from Robot import *
 """
 Link
 https://adventofcode.com/2026/day/2
@@ -19,22 +18,26 @@ My Approach
 Given the nature of the description, it seemed natural to make a Robot 
 class to gather the functionality related to robots in one place. For 
 flexibility, I added support for not only different programs, but also 
-for inputting a different waypoint order. To maintain efficiancy, I 
-deemed that it was best to convert the strings to lists, since strings 
-are immutable and cannot match the efficiency of the pop() method that  
-lists have.
+for inputting a different waypoint order. To maintain efficiency, I 
+decided to use deque data structures for their popleft() method when 
+calculating the distance to traverse.
 """
 
+from robot import Robot
+
 FILE_PATH = "Day 2/input.txt"
+
 
 def read_input(file_path: str) -> list[str]:
     with open(file_path, "r", encoding="UTF-8") as f:
         return f.read().splitlines()
 
+
 def main():
     input = read_input(FILE_PATH)[0]
     robot = Robot(program=input)
     print(robot.get_travel_distance())
-    
+
+ 
 if __name__ == "__main__":
     main()
