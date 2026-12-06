@@ -1,5 +1,6 @@
 from collections import deque
 
+
 class Robot:
     __program: str
     __waypoint_order: str
