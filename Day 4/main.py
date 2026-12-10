@@ -40,12 +40,8 @@ def read_input(file_path: str) -> list[str]:
         return f.read().splitlines()
 
 
-def get_shortest_repeating_str(instruction_set: str) -> str:
-    # Assume the minimal pattern length to be either the length of all 
-    # unique letters in the instruction set or 1, whichever is bigger.
-    guaranteed_min_length = max(1, len(set(instruction_set)))
-
-    for length in range(guaranteed_min_length, len(instruction_set) + 1):
+def get_shortest_repeating_str(instruction_set: str, min_length: int) -> str:
+    for length in range(min_length, len(instruction_set) + 1):
         pattern = instruction_set[:length]
 
         if is_valid(instruction_set, pattern):
@@ -54,10 +50,10 @@ def get_shortest_repeating_str(instruction_set: str) -> str:
     return instruction_set
 
 
-def is_valid(original_str: str, minimal_pattern: str) -> bool:
+def is_valid(original_str: str, pattern: str) -> bool:
     for index, letter in enumerate(original_str):
-        looped_index = index % len(minimal_pattern)
-        pattern_letter = minimal_pattern[looped_index]
+        looped_index = index % len(pattern)
+        pattern_letter = pattern[looped_index]
 
         if letter != "?" and letter != pattern_letter:
             return False
@@ -68,10 +64,10 @@ def is_valid(original_str: str, minimal_pattern: str) -> bool:
     return True
 
 
-def recursive_probe(original_str: str,candidate_str: str) -> str:
+def recursive_probe(original_str: str,candidate_str: str, min_length: int) -> str:
     # Base case: all question marks have been replaced.
     if "?" not in candidate_str:
-        return get_shortest_repeating_str(candidate_str)
+        return get_shortest_repeating_str(candidate_str, min_length)
 
     shortest_pattern = candidate_str
 
@@ -81,7 +77,8 @@ def recursive_probe(original_str: str,candidate_str: str) -> str:
 
         result = recursive_probe(
             original_str,
-            new_candidate
+            new_candidate,
+            min_length
         )
 
         if len(result) < len(shortest_pattern):
@@ -90,8 +87,8 @@ def recursive_probe(original_str: str,candidate_str: str) -> str:
         elif "?" in shortest_pattern:
             shortest_pattern = result
 
-        # No non-empty pattern can be shorter than one character.
-        if len(shortest_pattern) == 1:
+        # Break if no shorter pattern can be found.
+        if len(shortest_pattern) == min_length:
             break
 
     return shortest_pattern
@@ -102,9 +99,19 @@ def main():
     total = 0
 
     for sequence in instruction_sets:
+        unique_chars = set(sequence)
+
+        if len(unique_chars) > 1 and "?" in unique_chars:
+            unique_chars.remove("?")
+
+        # Assume the minimal pattern length to be either the length of all 
+        # unique letters in the instruction set or 1, whichever is bigger.
+        min_length = max(1, len(unique_chars))
+
         shortest_pattern = recursive_probe(
             sequence,
-            sequence
+            sequence,
+            min_length
         )
 
         total += len(shortest_pattern)
