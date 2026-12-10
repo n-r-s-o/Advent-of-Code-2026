@@ -28,11 +28,12 @@ I call recursive_probe() that maintains the shortest successful pattern
 while calling itself recursively until having replaced every "?" of the 
 original instruction set. It then gets the shortest repeating string of 
 the pattern and investigates its validity. If no valid substring is 
-found, it returns and dismisses the original instruction set.
+found, it returns and dismisses the original instruction set. I improved
+efficiency dramatically by limiting the investigated characters to only 
+ones appearing in the original instruction set.
 """ 
 
 FILE_PATH = "Day 4/input.txt"
-ELIGIBLE_CHARS = "roygbv"
 
 
 def read_input(file_path: str) -> list[str]:
@@ -64,7 +65,7 @@ def is_valid(original_str: str, pattern: str) -> bool:
     return True
 
 
-def recursive_probe(original_str: str,candidate_str: str, min_length: int) -> str:
+def recursive_probe(original_str: str,candidate_str: str, min_length: int, elgibile_letters: str) -> str:
     # Base case: all question marks have been replaced.
     if "?" not in candidate_str:
         return get_shortest_repeating_str(candidate_str, min_length)
@@ -72,13 +73,14 @@ def recursive_probe(original_str: str,candidate_str: str, min_length: int) -> st
     shortest_pattern = candidate_str
 
     # Recursive case: explore each possible replacement.
-    for letter in ELIGIBLE_CHARS:
+    for letter in elgibile_letters:
         new_candidate = candidate_str.replace("?", letter, 1)
 
         result = recursive_probe(
             original_str,
             new_candidate,
-            min_length
+            min_length,
+            elgibile_letters
         )
 
         if len(result) < len(shortest_pattern):
@@ -101,8 +103,13 @@ def main():
     for sequence in instruction_sets:
         unique_chars = set(sequence)
 
-        if len(unique_chars) > 1 and "?" in unique_chars:
+        if "?" in unique_chars:
             unique_chars.remove("?")
+
+        if not unique_chars:
+            unique_chars = {"r"}
+
+        eligible_letters = "".join(unique_chars)
 
         # Assume the minimal pattern length to be either the length of all 
         # unique letters in the instruction set or 1, whichever is bigger.
@@ -111,7 +118,8 @@ def main():
         shortest_pattern = recursive_probe(
             sequence,
             sequence,
-            min_length
+            min_length,
+            eligible_letters
         )
 
         total += len(shortest_pattern)
