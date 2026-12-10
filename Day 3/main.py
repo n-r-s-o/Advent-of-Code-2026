@@ -13,7 +13,27 @@ I decided to give each tree an x and y coordinate as a tuple of ints,
 and to store these in one list per x-axis contained in a forest list.
 Each pair of trees in each x-axis is then compared against each other to 
 see which matching tuple pairs they would need in a corresponding x-axis 
-to make a perfect square.  
+to make a perfect square.
+    Devised formula:
+    Let grid position A be the top left of the square, grid position B 
+    be the top right, C be the bottom left, and D be the bottom right.
+
+    A..B..
+    ......
+    ......
+    C..D..
+
+    AB_x = the x-axis of A and B
+    CD_x = the x-axis of C and D
+    AC_y = the y-axis of A and C
+    BD_y = the y-axis of B and D
+
+    A = (AB_x, AC_y)
+    B = (AB_x, BD_y)
+    C = (CD_x, AC_y)
+    D = (CD_x, BD_y)
+
+    CD_x = AB_x + (BD_y - AC_y)
 """
 
 from collections import deque
@@ -66,18 +86,16 @@ def main():
                     break
 
                 AB_x = tree_A[0]
-                A_y = tree_A[1]
+                AC_y = tree_A[1]
 
                 for tree_B in axis_deque:
-                    B_y = tree_B[1]
+                    BD_y = tree_B[1]
 
-                    difference = B_y - A_y
+                    difference = BD_y - AC_y
                     CD_x = AB_x + difference
 
-                    # tree_A = (AB_x, A_y)
-                    # tree_B = (AB_x, B_y)
-                    tree_C = (CD_x, A_y)
-                    tree_D = (CD_x, B_y)
+                    tree_C = (CD_x, AC_y)
+                    tree_D = (CD_x, BD_y)
 
                     if CD_x < len(forest):
                         next_axis = forest[CD_x]
