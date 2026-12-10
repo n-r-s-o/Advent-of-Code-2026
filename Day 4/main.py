@@ -21,16 +21,19 @@ to get a consistently repeating pattern. Return the total number of
 instructions.
 
 My Approach
-While recognizing that this approach might not be the optimal one in 
-regards to time complexity, I wanted to challenge myself with a 
-recursive implementation for solving this puzzle. In the main function, 
-I call recursive_probe() that maintains the shortest successful pattern 
-while calling itself recursively until having replaced every "?" of the 
-original instruction set. It then gets the shortest repeating string of 
-the pattern and investigates its validity. If no valid substring is 
-found, it returns and dismisses the original instruction set. I improved
-efficiency dramatically by limiting the investigated characters to only 
-ones appearing in the original instruction set.
+While recognizing that this approach might not be optimal with regard 
+to time complexity, I wanted to challenge myself with a recursive 
+implementation for solving this puzzle. In the main function, I call 
+recursive_probe(), which recursively explores possible replacements 
+for each "?" in the original instruction set while keeping track of 
+the shortest valid pattern found. Once all question marks have been 
+replaced, the function determines the shortest repeating pattern of 
+the completed instruction set. If no shorter valid pattern exists, it 
+returns the full-length candidate.
+I improved efficiency dramatically by restricting the eligible 
+replacement characters to those appearing in the original instruction 
+set and terminating the search early whenever the theoretical minimum 
+pattern length is reached.
 """ 
 
 FILE_PATH = "Day 4/input.txt"
