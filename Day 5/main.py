@@ -6,20 +6,19 @@ Puzzle Description
 Part 1
 Given a string representation of all the buttons on a special 
 microwave, where each button performs a certain operation, calculate 
-the sum of all unique possible numerical outcomes from three button 
-presses.
+the sum of all unique possible numerical outcomes from at most three 
+button presses.
 
 My Approach
-Given the short number of buttons represented in my input (a total of 
-nine), the most reasonable approach seemeed to be to write each 
+Given the small number of buttons represented in my input (a total of 
+nine), the most reasonable approach seemed to be to write each 
 button's operation as a distinct function. A list of these functions 
 could then be passed to product() from itertools to determine every 
-possible combination.
+possible sequence of button presses.
 """ 
 
 from itertools import product
 
-# [/3] [*9] [1->9] [*6] [bksp] [oct] [3] [0->9] [6]
 
 def divide_by_three(n: int) -> int:
     return n // 3
@@ -47,12 +46,11 @@ def backspace(n: int) -> int:
 
     else:
         text = str(n)
-        return int(text[0:len(text)-1])
+        return int(text[0:len(text) - 1])
 
 
 def octal(n: int) -> int:
-    text = str(oct(n))[2:]
-    return int(text)
+    return int(oct(n)[2:])
 
 
 def three(n: int) -> int:
@@ -79,7 +77,7 @@ def main():
         three,
         zeroes_to_nines,
         six
-        ]
+    ]
 
     possible_outcomes: set[int] = set()
     
