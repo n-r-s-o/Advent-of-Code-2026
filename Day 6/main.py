@@ -3,9 +3,8 @@ Link
 https://adventofcode.com/2026/day/6
 
 Puzzle Description
-Assume there is a square or rectangular grid of node values where each
-node can have up to 4 connecting nodes. The instructions follow this
-format:
+Assume there is a square grid of node values where each node can have 
+up to 4 connecting nodes. The instructions follow this format:
 
     7-8
     6-9,8
@@ -30,17 +29,19 @@ Find the center node of a given instruction set.
 
 My Approach
 After looking into what might be a suitable approach to the problem, I
-learned about breadth first search (BFS) algorithms and how they could
-be useful here. I defined the classes NodeCollection and Node to aid
-with the process. Sorting each Node in NodeCollection by its number of
-connections to other Nodes allowed me to find the 4 corner nodes. The
-BFS could then be applied from each corner as a starting point, to see
-which Node they all have an equal distance to, since that Node would
-necessarily be the grid's center node.
+learned about breadth first search (BFS) algorithms and how they can be 
+applied to graph traversal. I defined the classes NodeCollection and 
+Node to aid represent the grid. Retrieving each Node from 
+NodeCollection where its number of connections to other Nodes equals 2 
+allowed me to find the 4 corner nodes. The BFS could then be applied 
+from each corner as a starting point, to see which Node they all have 
+an equal distance to, since that Node would necessarily be the grid's 
+center node.
 """
 
-from node_collection import NodeCollection, Node
 from collections import deque
+
+from node_collection import NodeCollection, Node
 
 FILE_PATH = "Day 6/input.txt"
 
@@ -52,7 +53,7 @@ def read_input(file_path: str) -> list[str]:
 
 # Define a modified breadth first search algorithm that returns a
 # dictionary mapping each node's value to its distance from the source.
-def bfs(nodes: NodeCollection, source: Node) -> dict:
+def bfs(nodes: NodeCollection, source: Node) -> dict[int, int]:
     data_structure = deque()
     source.visited = True
     data_structure.append((source, 0))
@@ -116,14 +117,15 @@ def main():
     node_collection = NodeCollection()
     node_collection.populate(instructions)
 
-    sorted_by_connections = sorted(
-        node_collection.all_nodes.values(), key=lambda x: len(x.connections)
-    )
+    corner_nodes = [
+        node
+        for node in node_collection.all_nodes.values()
+        if len(node.connections) == 2
+    ]
 
-    corner_nodes = sorted_by_connections[0:4]
     center_node_value = find_center_node(corner_nodes, node_collection)
 
-    if center_node_value:
+    if center_node_value is not None:
         print(f"Center node: {center_node_value}")
 
     else:

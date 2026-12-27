@@ -27,7 +27,7 @@ class NodeCollection:
             for i, char in enumerate(instruction):
                 if char == "-":
                     # If there are multiple connecting points, populate 
-                    # connection_set with all of them.
+                    # connections with all of them.
                     if "," in instruction:
                         connection_values = instruction[i + 1:].split(",")
 
@@ -35,7 +35,7 @@ class NodeCollection:
                             connections.append(int(value))
 
                     # If there's just one connecting point, populate 
-                    # connection_set with only that one.
+                    # connections with only that one.
                     else:
                         connections.append(int(instruction[i + 1:]))
 
@@ -64,7 +64,7 @@ class Node:
             self.connections.append(obj)
 
         if self not in obj.connections:
-            obj.add_connection(self)
+            obj.connections.append(self)
 
     def __eq__(self, obj: object) -> bool:
         if isinstance(obj, int):
