@@ -1,0 +1,214 @@
+
+"""
+Link
+https://adventofcode.com/2026/day/6
+
+Puzzle Description
+Part 1
+
+7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3
+
+4--9--2
+|  |  |
+1--6--5
+|  |  |
+3--8--7
+
+My Approach
+-
+"""
+
+FILE_PATH = "Day 6/input.txt"
+
+class Node:
+    visited = False
+    connections = []
+    total_connections = 0
+
+    def __init__(self, value: int):
+        self.value = value
+
+    def add_connection(self, obj: Node) -> None:
+        self.connections.append(obj)
+        self.total_connections += 1
+
+        if self not in obj.connections:
+            obj.add_connection(self)
+            obj.total_connections += 1
+
+    def __eq__(self, obj: Node) -> bool:
+        return obj.value == self.value
+        
+
+
+def read_input(file_path: str) -> list[str]:
+    with open(file_path, "r", encoding="UTF-8") as f:
+        return f.read().splitlines()
+
+
+def parse_instructions(instructions: list[str]) -> dict[int, Node]:
+    nodes = {}
+    for instruction in instructions:
+        initial_num = ""
+        connections = []
+
+        for i, char in enumerate(instruction):
+            if char == "-":
+                # If there are multiple connecting points, populate 
+                # connection_set with all of them.
+                if "," in instruction:
+                    connection_values = instruction[i + 1:].split(",")
+
+                    for value in connection_values:
+                        connections.append(int(value))
+
+                # If there's just one connecting point, populate 
+                # connection_set with only that one.
+                else:
+                    connections.append(int(instruction[i + 1:]))
+
+                break
+
+            else:
+                initial_num += char
+
+        new_node_value = int(initial_num)
+
+        if new_node_value not in nodes:
+            nodes[new_node_value] = Node(new_node_value)
+
+        for value in connections:
+            if value not in nodes:
+                additional_node = Node(value)
+                nodes[value] = additional_node
+
+            nodes[value].add_connection(nodes[new_node_value])
+
+    return nodes
+    
+
+def main():
+    instructions = read_input(FILE_PATH)
+    instruction_dict = parse_instructions(instructions)
+
+    print(instruction_dict)
+
+
+
+
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"""
+Link
+https://adventofcode.com/2026/day/6
+
+Puzzle Description
+Part 1
+
+7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3
+
+4--9--2
+|  |  |
+1--6--5
+|  |  |
+3--8--7
+
+My Approach
+-
+"""
+
+FILE_PATH = "Day 6/input.txt"
+
+
+def read_input(file_path: str) -> list[str]:
+    with open(file_path, "r", encoding="UTF-8") as f:
+        return f.read().splitlines()
+
+
+def parse_instructions(instructions: list[str]) -> dict[int, set[int]]:
+    instruction_dict = {}
+
+    for instruction in instructions:
+        initial_num = ""
+        connection_set = set()
+
+        for i, char in enumerate(instruction):
+            if char == "-":
+                # If there are multiple connecting points, populate 
+                # connection_set with all of them.
+                if "," in instruction:
+                    connections = instruction[i + 1:].split(",")
+
+                    for connection in connections:
+                        connection_set.add(int(connection))
+
+                # If there's just one connecting point, populate 
+                # connection_set with only that one.
+                else:
+                    connection_set.add(int(instruction[i + 1:]))
+
+                break
+
+            else:
+                initial_num += char
+
+        instruction_dict[int(initial_num)] = connection_set
+
+    return instruction_dict
+    
+
+def main():
+    instructions = read_input(FILE_PATH)
+    parsed = parse_instructions(instructions)
+
+    print(parsed)
+
+
+
+
+
+
+if __name__ == "__main__":
+    main()
